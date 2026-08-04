@@ -27,20 +27,7 @@
     position: fixed;
     inset: 0;
     display: grid;
-    grid-template-rows: auto 1fr auto;
-  }
-
-  h1 {
-    padding: 5vh 4vw 0;
-    text-align: center;
-    font-size: clamp(30px, 6.2vw, 68px);
-    font-weight: 200;
-    letter-spacing: 0.012em;
-    text-wrap: balance;
-    /* the heading sits above the canvas, never intercepting the pointer */
-    position: relative;
-    z-index: 2;
-    pointer-events: none;
+    grid-template-rows: 1fr auto;
   }
 
   canvas {
@@ -96,7 +83,6 @@
 </style>
 
 <div class="stage">
-  <h1>Heart Animation</h1>
   <canvas id="c"></canvas>
   <div class="rail">
     <span><b id="count">0</b> particles</span>
@@ -163,8 +149,8 @@
     ch = canvas.clientHeight || innerHeight;
     canvas.width = cw * dpr; canvas.height = ch * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // leaves headroom for the heading above and the rail below
-    scale = Math.min(cw / (W * 1.25), ch / (H * 1.42));
+    // leaves clearance for the rail below
+    scale = Math.min(cw / (W * 1.25), ch / (H * 1.24));
   }
   addEventListener('resize', resize);
   resize();
@@ -198,7 +184,7 @@
 
     const spin = reduced ? 0 : Math.sin(now * 0.00022) * 0.26;
     const cos = Math.cos(spin), sin = Math.sin(spin);
-    const ox = cw / 2, oy = ch * 0.54;
+    const ox = cw / 2, oy = ch * 0.49;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cw, ch);
